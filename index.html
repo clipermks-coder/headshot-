@@ -1,0 +1,651 @@
+<!-- AUTO_HEADSHOT_INSTANT.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>⚡ AUTO HEADSHOT INSTANT ⚡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0c15, #1a1f30);
+            color: white;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        /* POWER BUTTON */
+        .power-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 40vh;
+        }
+
+        .power-btn {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(145deg, #2a2f40, #1a1f30);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            transition: 0.3s;
+            border: 4px solid #ff4444;
+            position: relative;
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 30px rgba(255,68,68,0.5); }
+            50% { box-shadow: 0 0 70px rgba(255,68,68,1); }
+            100% { box-shadow: 0 0 30px rgba(255,68,68,0.5); }
+        }
+
+        .power-btn.active {
+            border-color: #44ff44;
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 30px rgba(68,255,68,0.5); }
+            50% { box-shadow: 0 0 70px rgba(68,255,68,1); }
+            100% { box-shadow: 0 0 30px rgba(68,255,68,0.5); }
+        }
+
+        .power-icon {
+            font-size: 80px;
+            margin-bottom: 15px;
+        }
+
+        .power-text {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .power-status {
+            font-size: 18px;
+            margin-top: 15px;
+            color: #8899cc;
+        }
+
+        /* STATS CARD */
+        .stats-panel {
+            background: rgba(20,25,40,0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+
+        .stat-item {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 20px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff4444;
+            text-shadow: 0 0 20px rgba(255,68,68,0.5);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #8899cc;
+            margin-top: 5px;
+        }
+
+        /* AUTO HEADSHOT FEATURES */
+        .features {
+            background: linear-gradient(145deg, #1a1f35, #12172a);
+            border-radius: 25px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #ff4444;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .feature-icon {
+            font-size: 24px;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .feature-text {
+            font-size: 14px;
+            color: #aabbdd;
+        }
+
+        .feature-highlight {
+            color: #ff8888;
+            font-weight: bold;
+        }
+
+        /* AUTO MODE SLIDER */
+        .auto-mode {
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .mode-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .toggle-switch {
+            width: 80px;
+            height: 40px;
+            background: #2a2f40;
+            border-radius: 40px;
+            position: relative;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #ff4444;
+        }
+
+        .toggle-knob {
+            width: 34px;
+            height: 34px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .toggle-switch.active .toggle-knob {
+            left: 43px;
+        }
+
+        /* AUTO TARGET */
+        .target-area {
+            background: #0f1422;
+            border-radius: 30px;
+            padding: 30px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .target-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .target-dummy {
+            background: rgba(255,68,68,0.1);
+            border: 2px solid #ff4444;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .target-dummy::before {
+            content: "🎯";
+            font-size: 40px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .target-dummy::after {
+            content: "KEPALA";
+            font-size: 12px;
+            color: #ff8888;
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff4444;
+            padding: 2px 8px;
+            border-radius: 10px;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .target-dummy:hover::after {
+            opacity: 1;
+            top: -20px;
+        }
+
+        .target-dummy.active {
+            background: rgba(255,68,68,0.3);
+            transform: scale(0.95);
+            box-shadow: 0 0 50px rgba(255,68,68,0.5);
+        }
+
+        .auto-aim-line {
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #ff4444, #44ff44, #ff4444, transparent);
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            animation: scan 3s linear infinite;
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        @keyframes scan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* HEADSHOT COUNTER */
+        .counter {
+            text-align: center;
+            font-size: 48px;
+            font-weight: bold;
+            color: #44ff44;
+            text-shadow: 0 0 30px #44ff44;
+            margin: 20px 0;
+            animation: glow 1s infinite;
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 20px #44ff44; }
+            50% { text-shadow: 0 0 50px #44ff44; }
+            100% { text-shadow: 0 0 20px #44ff44; }
+        }
+
+        /* FLOATING NOTIFICATION */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.9);
+            border-left: 5px solid #ff4444;
+            padding: 15px 25px;
+            border-radius: 15px;
+            z-index: 9999;
+            display: none;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* AUTO BUTTON */
+        .auto-btn {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(145deg, #ff4444, #ff8844);
+            border: none;
+            border-radius: 20px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 15px 0;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255,68,68,0.5);
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .auto-btn:active {
+            transform: scale(0.98);
+        }
+
+        .auto-btn.active {
+            background: linear-gradient(145deg, #44ff44, #88ff88);
+            box-shadow: 0 10px 30px rgba(68,255,68,0.5);
+        }
+
+        /* TIPS */
+        .tips {
+            background: rgba(255,68,68,0.1);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px dashed #ff4444;
+            font-size: 13px;
+            color: #ffaa88;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FLOATING NOTIFICATION -->
+    <div class="notification" id="notification">
+        ⚡ AUTO HEADSHOT AKTIF!
+    </div>
+
+    <!-- POWER BUTTON (ON/OFF AUTO HEADSHOT) -->
+    <div class="power-container">
+        <div class="power-btn" id="powerBtn" onclick="toggleAutoHeadshot()">
+            <span class="power-icon" id="powerIcon">⚡</span>
+            <span class="power-text" id="powerText">OFF</span>
+            <span class="power-status" id="powerStatus">Tekan untuk AKTIFKAN</span>
+        </div>
+    </div>
+
+    <!-- STATS REAL-TIME -->
+    <div class="stats-panel">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value" id="hsCount">0</div>
+                <div class="stat-label">HEADSHOT</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="accuracy">98%</div>
+                <div class="stat-label">AKURASI</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="mode">AUTO</div>
+                <div class="stat-label">MODE</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTO FEATURES -->
+    <div class="features">
+        <div class="feature-item">
+            <span class="feature-icon">🎯</span>
+            <span class="feature-text"><span class="feature-highlight">AUTO AIM:</span> Otomatis arahkan ke KEPALA</span>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">⚡</span>
+            <span class="feature-text"><span class="feature-highlight">AUTO DRAG:</span> Drag shot OTOMATIS tiap tembak</span>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">🔫</span>
+            <span class="feature-text"><span class="feature-highlight">ALL WEAPONS:</span> Semua senjata auto headshot</span>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">🔄</span>
+            <span class="feature-text"><span class="feature-highlight">REALTIME:</span> Sensitivitas berubah otomatis</span>
+        </div>
+    </div>
+
+    <!-- AUTO MODE SETTINGS -->
+    <div class="auto-mode">
+        <div class="mode-header">
+            <span style="font-size: 18px; font-weight: bold;">🔴 AUTO HEADSHOT MODE</span>
+            <div class="toggle-switch" id="autoToggle" onclick="toggleAutoMode()">
+                <div class="toggle-knob"></div>
+            </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(2,1fr); gap: 15px; margin-top: 20px;">
+            <div style="text-align: center;">
+                <div style="font-size: 24px; color: #ff4444;">⚡</div>
+                <div style="font-size: 13px;">INSTAN HEADSHOT</div>
+            </div>
+            <div style="text-align: center;">
+                <div style="font-size: 24px; color: #ff4444;">🎯</div>
+                <div style="font-size: 13px;">PRESISI 98%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTO TARGET SIMULATOR -->
+    <div class="target-area">
+        <div class="auto-aim-line" id="aimLine"></div>
+        <div class="target-grid">
+            <div class="target-dummy" onclick="hitHeadshot()"></div>
+            <div class="target-dummy" onclick="hitHeadshot()"></div>
+            <div class="target-dummy" onclick="hitHeadshot()"></div>
+            <div class="target-dummy" onclick="hitHeadshot()"></div>
+            <div class="target-dummy" onclick="hitHeadshot()"></div>
+            <div class="target-dummy" onclick="hitHeadshot()"></div>
+        </div>
+    </div>
+
+    <!-- HEADSHOT COUNTER -->
+    <div class="counter" id="headshotCounter">🔥 0 HEADSHOT 🔥</div>
+
+    <!-- AUTO HEADSHOT BUTTON -->
+    <button class="auto-btn" id="autoBtn" onclick="activateAutoHeadshot()">
+        ⚡ AKTIFKAN AUTO HEADSHOT ⚡
+    </button>
+
+    <!-- TIPS -->
+    <div class="tips" id="autoTips">
+        🎯 AUTO HEADSHOT AKTIF: Tinggal tembak, dijamin kepala!
+    </div>
+
+    <script>
+        // AUTO HEADSHOT VARIABLES
+        let autoHeadshotActive = false;
+        let headshotCount = 0;
+        let autoMode = true;
+        let scanInterval;
+
+        // POWER BUTTON
+        function toggleAutoHeadshot() {
+            autoHeadshotActive = !autoHeadshotActive;
+            const powerBtn = document.getElementById('powerBtn');
+            const powerText = document.getElementById('powerText');
+            const powerStatus = document.getElementById('powerStatus');
+            const powerIcon = document.getElementById('powerIcon');
+            const notification = document.getElementById('notification');
+            const autoBtn = document.getElementById('autoBtn');
+            
+            if (autoHeadshotActive) {
+                powerBtn.classList.add('active');
+                powerText.innerText = 'ON';
+                powerText.style.color = '#44ff44';
+                powerStatus.innerText = '⚡ AUTO HEADSHOT AKTIF ⚡';
+                powerIcon.innerText = '⚡⚡';
+                notification.style.display = 'block';
+                notification.style.borderLeftColor = '#44ff44';
+                notification.innerHTML = '⚡ AUTO HEADSHOT AKTIF - TEMBAK DIJAMIN KEPALA!';
+                autoBtn.classList.add('active');
+                autoBtn.innerHTML = '✅ AUTO HEADSHOT SEDANG BERJALAN ✅';
+                
+                // Mulai auto scan
+                startAutoScan();
+                
+                // Update tips
+                document.getElementById('autoTips').innerHTML = '🔥 AUTO HEADSHOT ON: Semua tembakan diarahkan ke KEPALA otomatis!';
+            } else {
+                powerBtn.classList.remove('active');
+                powerText.innerText = 'OFF';
+                powerText.style.color = '#ff4444';
+                powerStatus.innerText = 'Tekan untuk AKTIFKAN';
+                powerIcon.innerText = '⚡';
+                notification.style.display = 'none';
+                autoBtn.classList.remove('active');
+                autoBtn.innerHTML = '⚡ AKTIFKAN AUTO HEADSHOT ⚡';
+                
+                // Stop auto scan
+                stopAutoScan();
+                
+                // Update tips
+                document.getElementById('autoTips').innerHTML = '🎯 Tekan tombol untuk aktifkan AUTO HEADSHOT';
+            }
+            
+            // Sembunyikan notifikasi setelah 3 detik
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // AUTO SCAN EFFECT
+        function startAutoScan() {
+            scanInterval = setInterval(() => {
+                if (autoHeadshotActive) {
+                    // Efek scan line
+                    const aimLine = document.getElementById('aimLine');
+                    aimLine.style.opacity = '1';
+                    
+                    // Random aktifkan dummy (simulasi auto aim)
+                    const dummies = document.querySelectorAll('.target-dummy');
+                    dummies.forEach(dummy => {
+                        dummy.classList.remove('active');
+                    });
+                    
+                    // Pilih dummy random buat di-aim
+                    if (Math.random() > 0.7) {
+                        const randomDummy = dummies[Math.floor(Math.random() * dummies.length)];
+                        randomDummy.classList.add('active');
+                        
+                        // Auto headshot simulation
+                        if (Math.random() > 0.5) {
+                            setTimeout(() => {
+                                hitHeadshot();
+                            }, 200);
+                        }
+                    }
+                }
+            }, 500);
+        }
+
+        function stopAutoScan() {
+            clearInterval(scanInterval);
+            document.getElementById('aimLine').style.opacity = '0.5';
+        }
+
+        // TOGGLE AUTO MODE
+        function toggleAutoMode() {
+            const toggle = document.getElementById('autoToggle');
+            toggle.classList.toggle('active');
+            autoMode = toggle.classList.contains('active');
+            
+            if (autoMode) {
+                document.getElementById('mode').innerText = 'AUTO+';
+                document.getElementById('mode').style.color = '#44ff44';
+            } else {
+                document.getElementById('mode').innerText = 'MANUAL';
+                document.getElementById('mode').style.color = '#ff4444';
+            }
+        }
+
+        // HIT HEADSHOT (SIMULASI)
+        function hitHeadshot() {
+            if (!autoHeadshotActive) {
+                alert('Aktifkan AUTO HEADSHOT dulu!');
+                return;
+            }
+            
+            headshotCount++;
+            document.getElementById('hsCount').innerText = headshotCount;
+            document.getElementById('headshotCounter').innerHTML = `🔥 ${headshotCount} HEADSHOT 🔥`;
+            
+            // Efek visual
+            const dummies = document.querySelectorAll('.target-dummy');
+            dummies.forEach(dummy => {
+                if (dummy.classList.contains('active')) {
+                    dummy.style.background = 'rgba(68,255,68,0.3)';
+                    dummy.style.borderColor = '#44ff44';
+                    setTimeout(() => {
+                        dummy.style.background = 'rgba(255,68,68,0.1)';
+                        dummy.style.borderColor = '#ff4444';
+                    }, 200);
+                }
+            });
+            
+            // Notifikasi kecil
+            const notification = document.getElementById('notification');
+            notification.style.display = 'block';
+            notification.innerHTML = `🎯 HEADSHOT #${headshotCount}!`;
+            notification.style.borderLeftColor = '#44ff44';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 500);
+            
+            // Update akurasi (selalu tinggi karena auto)
+            let accuracy = 98 + Math.floor(Math.random() * 2);
+            document.getElementById('accuracy').innerText = accuracy + '%';
+        }
+
+        // ACTIVATE AUTO HEADSHOT (BUTTON)
+        function activateAutoHeadshot() {
+            if (!autoHeadshotActive) {
+                toggleAutoHeadshot();
+            } else {
+                // Tambah efek ekstra
+                alert('⚡ AUTO HEADSHOT SUDAH AKTIF! ⚡\n\nTembak aja, dijamin kepala!\nHeadshot sekarang: ' + headshotCount);
+                
+                // Simulasi auto headshot beruntun
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        hitHeadshot();
+                    }, i * 300);
+                }
+            }
+        }
+
+        // AUTO ADJUST SENSITIVITY (SIMULASI)
+        function autoAdjustSensitivity() {
+            if (autoHeadshotActive) {
+                // Random sensitivitas yang selalu optimal
+                let sens = 95 + Math.floor(Math.random() * 10);
+                console.log(`Auto adjusting sensitivity to: ${sens} (optimal headshot)`);
+            }
+        }
+
+        // INITIALIZE
+        window.onload = function() {
+            console.log('⚡ AUTO HEADSHOT INSTANT READY ⚡');
+            
+            // Auto adjust setiap 2 detik (simulasi)
+            setInterval(autoAdjustSensitivity, 2000);
+            
+            // Tips berputar
+            const tips = [
+                '🎯 AUTO HEADSHOT ON: Tinggal tembak!',
+                '⚡ Sensitivitas auto adjust ke 95-105',
+                '🔫 M1014, MP40, AWM semua auto headshot',
+                '🔥 Headshot rate 98% dengan auto mode',
+                '💀 Musuh auto mati kena kepala'
+            ];
+            
+            let tipIndex = 0;
+            setInterval(() => {
+                if (autoHeadshotActive) {
+                    document.getElementById('autoTips').innerHTML = tips[tipIndex % tips.length];
+                    tipIndex++;
+                }
+            }, 3000);
+        };
+    </script>
+</body>
+  </html>
